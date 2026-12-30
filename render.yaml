@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: iranian-myths-studio-dashboard
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>IRANIAN MYTHS STUDIO | داشبورد حرفه‌ای</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#0b1220;--panel:#121e31;--panel2:#17263d;--line:#263a56;--txt:#eef4ff;--muted:#9aabc4;--gold:#e6bd68;--green:#42c79a;--red:#f17c82;--blue:#78aaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#203553 0,transparent 35%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:10px 14px;background:var(--gold);color:#171b22;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.ghost{background:#233650;color:var(--txt);border:1px solid #39516e}.danger{background:#71323a;color:#fff}.wrap{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+aside{background:#0e192a;border-left:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:10px 9px 22px;border-bottom:1px solid var(--line);margin-bottom:14px}.brand b{display:block;color:var(--gold);font-size:17px;line-height:1.7}.brand small{color:var(--muted)}
+nav button{display:block;width:100%;text-align:right;margin:4px 0;background:transparent;color:#c6d2e5;border:1px solid transparent;font-weight:500}nav button.active,nav button:hover{background:#1b2b43;border-color:#334b69;color:var(--gold)}
+main{padding:22px;max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.top h1{font-size:21px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:7px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.banner{background:#1b2b43;border:1px solid #38516f;padding:13px 15px;border-radius:13px;line-height:1.9;color:#dce8fa;margin-bottom:17px}.banner strong{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.metric .k{color:var(--muted);font-size:12px}.metric .v{font-size:25px;font-weight:bold;margin-top:12px;direction:ltr;text-align:right}.metric .hint{font-size:11px;color:var(--muted);margin-top:6px}
+section{margin-top:17px}.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.sectiontitle h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{background:#0d1727;border:1px solid #334967;border-radius:9px;color:var(--txt);padding:10px;min-width:0}.field::placeholder{color:#7588a4}.field.small{max-width:180px}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:12px;vertical-align:middle}th{color:var(--gold);font-weight:600;background:#17263a}td a{color:var(--blue)}.tablebox{overflow:auto;border-radius:12px;border:1px solid var(--line)}
+.chartbox{height:290px;position:relative}.pill{display:inline-block;border-radius:20px;padding:5px 9px;background:#203b39;color:#7de0bb;font-size:11px}.pill.off{background:#45313a;color:#ffb0b3}.empty{text-align:center;padding:25px;color:var(--muted)}
+.panelgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.featurelist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.feature{padding:11px;border:1px solid var(--line);background:#142239;border-radius:10px;font-size:12px;line-height:1.6}.feature b{color:var(--gold);display:block;margin-bottom:4px}
+.hidden{display:none!important}.status{font-size:12px;color:var(--muted)}.status.ok{color:var(--green)}.status.err{color:var(--red)}
+textarea{width:100%;min-height:95px;resize:vertical}.full{width:100%}.notice{font-size:12px;color:var(--muted);line-height:1.9}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featurelist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.wrap{display:block}aside{height:auto;position:relative;padding:10px}.brand{padding:5px 8px 10px;margin:0}.brand small{display:none}nav{display:flex;overflow:auto;gap:5px;padding-top:8px}nav button{white-space:nowrap;width:auto;margin:0;padding:8px 10px;font-size:11px}main{padding:13px}.panelgrid{grid-template-columns:1fr}.metric .v{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+ <div class="brand"><b>IRANIAN MYTHS STUDIO</b><small>مرکز مدیریت و تحلیل کانال یوتیوب</small></div>
+ <nav id="nav">
+  <button class="active" data-page="overview">نمای کلی</button><button data-page="analytics">تحلیل و نمودار</button><button data-page="videos">مدیریت ویدئوها</button><button data-page="comments">دیدگاه‌ها</button><button data-page="playlists">فهرست‌های پخش</button><button data-page="research">تحقیق محتوا</button><button data-page="tools">ابزارها و خروجی</button><button data-page="settings">تنظیمات و راهنما</button>
+ </nav>
+</aside>
+<main>
+<div class="top"><div><h1 id="pageTitle">نمای کلی کانال</h1><div class="sub" id="channelLabel">برای شروع، حساب مالک کانال را متصل کنید.</div></div>
+<div class="actions"><button id="connectBtn">اتصال گوگل / یوتیوب</button><button class="ghost" id="refreshBtn">بروزرسانی داده‌ها</button></div></div>
+<div class="banner" id="banner"><strong>نسخه حرفه‌ای اولیه:</strong> اتصال OAuth، آمار کانال، تحلیل، ویدئوها، دیدگاه‌ها، فهرست‌ها، جست‌وجو و خروجی گزارش. برخی عملیات نوشتنی یوتیوب به مجوزهای اضافه و بررسی امنیتی نیاز دارند.</div>
+
+<div id="page-overview" class="page">
+ <div class="grid">
+  <div class="card metric"><div class="k">مشترکین</div><div class="v" id="mSubs">—</div><div class="hint">آمار کانال</div></div>
+  <div class="card metric"><div class="k">بازدید کل</div><div class="v" id="mViews">—</div><div class="hint">از ابتدای کانال</div></div>
+  <div class="card metric"><div class="k">تعداد ویدئوها</div><div class="v" id="mVideos">—</div><div class="hint">ویدئوهای منتشرشده</div></div>
+  <div class="card metric"><div class="k">زمان تماشای ۲۸ روز</div><div class="v" id="mWatch">—</div><div class="hint">دقیقه تخمینی</div></div>
+  <div class="card metric"><div class="k">بازدید ۲۸ روز</div><div class="v" id="mPeriodViews">—</div><div class="hint">YouTube Analytics</div></div>
+  <div class="card metric"><div class="k">مشترک جدید ۲۸ روز</div><div class="v" id="mGained">—</div><div class="hint">YouTube Analytics</div></div>
+  <div class="card metric"><div class="k">مشترک ازدست‌رفته ۲۸ روز</div><div class="v" id="mLost">—</div><div class="hint">YouTube Analytics</div></div>
+  <div class="card metric"><div class="k">میانگین مدت تماشا</div><div class="v" id="mDuration">—</div><div class="hint">ثانیه</div></div>
+ </div>
+ <section class="card"><div class="sectiontitle"><h2>روند بازدید روزانه</h2><span class="muted">۲۸ روز گذشته</span></div><div class="chartbox"><canvas id="overviewChart"></canvas></div></section>
+ <section class="card"><div class="sectiontitle"><h2>آخرین ویدئوها</h2><button class="ghost" data-goto="videos">نمایش همه</button></div><div class="tablebox"><table><thead><tr><th>عنوان</th><th>انتشار</th><th>بازدید</th><th>لینک</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty">هنوز داده‌ای بارگیری نشده است.</td></tr></tbody></table></div></section>
+</div>
+
+<div id="page-analytics" class="page hidden">
+ <div class="card"><div class="sectiontitle"><h2>گزارش تحلیلی</h2><div class="row"><select id="range" class="field"><option value="7">۷ روز</option><option value="28" selected>۲۸ روز</option><option value="90">۹۰ روز</option><option value="365">۳۶۵ روز</option></select><button id="runAnalytics">اجرای گزارش</button></div></div><div class="grid">
+ <div class="metric"><div class="k">بازدید</div><div class="v" id="aViews">—</div></div><div class="metric"><div class="k">زمان تماشا (دقیقه)</div><div class="v" id="aWatch">—</div></div><div class="metric"><div class="k">مشترک خالص</div><div class="v" id="aNet">—</div></div><div class="metric"><div class="k">میانگین درصد مشاهده</div><div class="v" id="aPct">—</div></div></div></div>
+ <section class="card"><h2>نمودار عملکرد</h2><div class="chartbox"><canvas id="analyticsChart"></canvas></div></section>
+ <section class="panelgrid"><div class="card"><h2>کشورهای مخاطب</h2><div id="countries" class="empty">پس از اتصال نمایش داده می‌شود.</div></div><div class="card"><h2>منابع ترافیک</h2><div id="sources" class="empty">پس از اتصال نمایش داده می‌شود.</div></div></section>
+</div>
+
+<div id="page-videos" class="page hidden">
+ <div class="card"><div class="sectiontitle"><h2>مدیریت ویدئوها</h2><div class="row"><input id="videoSearch" class="field" placeholder="جست‌وجوی عنوان…"><select id="videoSort" class="field"><option value="date">جدیدترین</option><option value="views">بیشترین بازدید</option><option value="title">عنوان</option></select><button id="exportVideos" class="ghost">خروجی CSV</button></div></div><div class="tablebox"><table><thead><tr><th>عنوان</th><th>تاریخ</th><th>بازدید</th><th>لایک</th><th>دیدگاه</th><th>وضعیت</th><th>لینک</th></tr></thead><tbody id="videoRows"><tr><td colspan="7" class="empty">برای مشاهده ویدئوها متصل شوید.</td></tr></tbody></table></div></div>
+</div>
+
+<div id="page-comments" class="page hidden">
+ <div class="card"><div class="sectiontitle"><h2>مرکز دیدگاه‌ها</h2><div class="row"><select id="commentFilter" class="field"><option value="all">همه دیدگاه‌ها</option><option value="unreplied">بدون پاسخ</option></select><button id="loadComments">دریافت دیدگاه‌ها</button></div></div><div class="notice">نسخه فعلی دیدگاه‌های قابل دسترسی را می‌خواند و فیلتر می‌کند. پاسخ‌دادن، حذف یا نگه‌داری برای بررسی عمداً غیرفعال است تا مجوز نوشتن و امنیت آن جداگانه تنظیم شود.</div><div id="commentsList"><div class="empty">برای بارگیری دیدگاه‌ها اتصال برقرار کنید.</div></div></div>
+</div>
+
+<div id="page-playlists" class="page hidden">
+ <div class="card"><div class="sectiontitle"><h2>فهرست‌های پخش کانال</h2><button id="loadPlaylists">بارگیری فهرست‌ها</button></div><div id="playlistList" class="empty">پس از اتصال نمایش داده می‌شود.</div></div>
+</div>
+
+<div id="page-research" class="page hidden">
+ <div class="panelgrid">
+  <div class="card"><h2>جست‌وجوی ویدئو در یوتیوب</h2><div class="row"><input id="researchQuery" class="field full" placeholder="مثلاً اسطوره‌های ایران باستان"><button id="searchYoutube">جست‌وجو</button></div><div id="researchResults" class="empty">عبارت جست‌وجو را وارد کنید.</div></div>
+  <div class="card"><h2>دفتر ایده محتوا</h2><input id="ideaTitle" class="field full" placeholder="عنوان ایده"><textarea id="ideaBody" class="field full" placeholder="شرح ایده، منبع، نکات تولید…"></textarea><div class="row"><button id="saveIdea">ذخیره ایده</button><button class="ghost" id="exportIdeas">خروجی ایده‌ها</button></div><div id="ideasList" class="notice"></div></div>
+ </div>
+</div>
+
+<div id="page-tools" class="page hidden">
+ <div class="panelgrid">
+  <div class="card"><h2>خروجی و پشتیبان</h2><p class="notice">داده‌های بارگیری‌شده و یادداشت‌های محلی را می‌توانید به CSV/JSON دریافت کنید.</p><div class="row"><button id="exportAll">دانلود گزارش JSON</button><button class="ghost" id="exportCsv">دانلود CSV ویدئوها</button></div></div>
+  <div class="card"><h2>ماشین‌حساب درآمد تخمینی</h2><p class="notice">این محاسبه صرفاً سناریویی است و درآمد واقعی یا واجدشرایط‌بودن کانال برای درآمدزایی را تأیید نمی‌کند.</p><input id="rpm" class="field full" type="number" min="0" step=".01" placeholder="RPM فرضی به دلار"><input id="revenueViews" class="field full" type="number" min="0" placeholder="تعداد بازدید"><button id="calcRevenue">محاسبه</button><h3 id="revenueResult">—</h3></div>
+  <div class="card"><h2>چک‌لیست انتشار</h2><div id="checklist"></div></div>
+  <div class="card"><h2>یادداشت‌های مدیریتی</h2><textarea id="managerNotes" class="field full" placeholder="یادداشت‌ها…"></textarea><button id="saveNotes">ذخیره یادداشت</button><span id="notesStatus" class="status"></span></div>
+ </div>
+</div>
+
+<div id="page-settings" class="page hidden">
+ <div class="card"><h2>اتصال و وضعیت سرویس</h2><p id="connectionState" class="status">وضعیت: قطع</p><p class="notice">Client ID فعلی در کد درج شده است. برای OAuth باید در Google Cloud دامنه Render در Authorized JavaScript origins ثبت شده باشد و YouTube Data API v3 و YouTube Analytics API فعال باشند. حساب مالک کانال در صورت حالت Testing باید به Test users افزوده شود.</p><div class="row"><button id="disconnect" class="danger">قطع اتصال محلی</button><button class="ghost" id="clearLocal">پاک‌کردن یادداشت‌ها و ایده‌های محلی</button></div></div>
+ <section class="card"><h2>۴۰ قابلیت و وضعیت اجرا</h2><div class="featurelist" id="featureList"></div></section>
+ <section class="card"><h2>محدودیت‌های فنی و امنیتی</h2><p class="notice">این بسته یک داشبورد وب استاتیک است. دسترسی OAuth در مرورگر انجام می‌شود؛ توکن در حافظه موقت صفحه نگه‌داری می‌شود و پس از بستن/بارگذاری مجدد از بین می‌رود. برای آپلود ویدئو، ویرایش متادیتا، پاسخ/حذف دیدگاه، زمان‌بندی واقعی و کارهای زمان‌بندی‌شده به مجوزهای نوشتن، کنترل خطا و در بعضی موارد بک‌اند امن نیاز است. این موارد در نسخه فعلی به‌عنوان عملیات واقعی فعال نشده‌اند.</p></section>
+</div>
+</main>
+</div>
+<script>
+const CLIENT_ID='784570815206-ntp65ob8lr7eou74k4aignnbq5f1qpvf.apps.googleusercontent.com';
+const SCOPE='https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly';
+let token='',tokenClient=null,channel=null,videos=[],comments=[],playlists=[],analyticsRows=[],charts={};
+const $=id=>document.getElementById(id), num=x=>x==null?'—':Number(x).toLocaleString('fa-IR');
+const dateISO=d=>d.toISOString().slice(0,10);
+function setStatus(t,kind=''){ $('channelLabel').textContent=t; $('connectionState').textContent='وضعیت: '+(token?'متصل':'قطع')+' | '+t; $('connectionState').className='status '+kind}
+function api(url){return fetch(url,{headers:{Authorization:'Bearer '+token}}).then(async r=>{let j=await r.json();if(!r.ok)throw Error(j.error?.message||'خطای API');return j})}
+function initOAuth(){if(!window.google?.accounts?.oauth2){setTimeout(initOAuth,400);return}tokenClient=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,callback:async r=>{if(r.error){setStatus('خطا در ورود: '+r.error,'err');return}token=r.access_token;setStatus('اتصال برقرار شد؛ در حال دریافت اطلاعات…','ok');await refreshAll()}})}
+$('connectBtn').onclick=()=>tokenClient?.requestAccessToken({prompt:'consent'});
+$('refreshBtn').onclick=()=>token?refreshAll():setStatus('ابتدا اتصال را برقرار کنید.','err');
+$('disconnect').onclick=()=>{token='';channel=null;videos=[];setStatus('اتصال قطع شد.');location.reload()};
+function nav(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=({overview:'نمای کلی کانال',analytics:'تحلیل و نمودار',videos:'مدیریت ویدئوها',comments:'دیدگاه‌ها',playlists:'فهرست‌های پخش',research:'تحقیق محتوا',tools:'ابزارها و خروجی',settings:'تنظیمات و راهنما'})[page]}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>nav(b.dataset.goto));
+function chart(id,labels,data,label){if(!window.Chart)return;charts[id]?.destroy();charts[id]=new Chart($(id),{type:'line',data:{labels,datasets:[{label,data,borderColor:'#e6bd68',backgroundColor:'rgba(230,189,104,.13)',fill:true,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#dce6f5'}}},scales:{x:{ticks:{color:'#9aabc4'}},y:{ticks:{color:'#9aabc4'}}}}})}
+async function refreshAll(){try{let c=await api('https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&mine=true');if(!c.items?.length)throw Error('کانالی برای حساب متصل‌شده پیدا نشد.');channel=c.items[0];let s=channel.statistics;$('channelLabel').textContent=channel.snippet.title+' | داده‌های حساب متصل';$('mSubs').textContent=s.hiddenSubscriberCount?'مخفی':num(s.subscriberCount);$('mViews').textContent=num(s.viewCount);$('mVideos').textContent=num(s.videoCount);await loadVideos();await runAnalytics();setStatus('داده‌های کانال بارگیری شد.','ok')}catch(e){setStatus('خطا: '+e.message,'err')}}
+async function loadVideos(){if(!channel)return;let pid=channel.contentDetails.relatedPlaylists.uploads;let p=await api('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&playlistId='+pid+'&maxResults=50');let ids=(p.items||[]).map(x=>x.contentDetails.videoId);let det=ids.length?await api('https://www.googleapis.com/youtube/v3/videos?part=statistics,status,contentDetails&id='+ids.join(',')):{items:[]};let dm={};det.items.forEach(x=>dm[x.id]=x);videos=(p.items||[]).map(x=>({id:x.contentDetails.videoId,title:x.snippet.title,date:x.snippet.publishedAt,views:dm[x.contentDetails.videoId]?.statistics?.viewCount||0,likes:dm[x.contentDetails.videoId]?.statistics?.likeCount||0,comments:dm[x.contentDetails.videoId]?.statistics?.commentCount||0,privacy:dm[x.contentDetails.videoId]?.status?.privacyStatus||'—'}));renderVideos()}
+function renderVideos(){let q=($('videoSearch')?.value||'').toLowerCase(),sort=$('videoSort')?.value||'date';let arr=videos.filter(v=>v.title.toLowerCase().includes(q));arr.sort((a,b)=>sort==='views'?b.views-a.views:sort==='title'?a.title.localeCompare(b.title):new Date(b.date)-new Date(a.date));let rows=arr.map(v=>`<tr><td>${esc(v.title)}</td><td>${new Date(v.date).toLocaleDateString('fa-IR')}</td><td>${num(v.views)}</td><td>${num(v.likes)}</td><td>${num(v.comments)}</td><td>${esc(v.privacy)}</td><td><a target="_blank" href="https://youtu.be/${v.id}">بازکردن</a></td></tr>`).join('')||'<tr><td colspan="7" class="empty">موردی پیدا نشد.</td></tr>';$('videoRows').innerHTML=rows;$('recentRows').innerHTML=arr.slice(0,7).map(v=>`<tr><td>${esc(v.title)}</td><td>${new Date(v.date).toLocaleDateString('fa-IR')}</td><td>${num(v.views)}</td><td><a target="_blank" href="https://youtu.be/${v.id}">مشاهده</a></td></tr>`).join('')||'<tr><td colspan="4" class="empty">—</td></tr>'}
+$('videoSearch').oninput=renderVideos;$('videoSort').onchange=renderVideos;
+async function runAnalytics(){if(!token)return;let days=Number($('range')?.value||28),end=new Date(),start=new Date();start.setDate(end.getDate()-days);let base=`https://youtubeanalytics.googleapis.com/v2/reports?ids=channel==MINE&startDate=${dateISO(start)}&endDate=${dateISO(end)}`;
+try{let a=await api(base+'&metrics=views,estimatedMinutesWatched,subscribersGained,subscribersLost,averageViewDuration&dimensions=day&sort=day');analyticsRows=a.rows||[];let sum=i=>analyticsRows.reduce((z,r)=>z+Number(r[i]||0),0);let views=sum(1),watch=sum(2),gain=sum(3),lost=sum(4),dur=analyticsRows.length?sum(5)/analyticsRows.length:0;$('mWatch').textContent=num(watch);$('mPeriodViews').textContent=num(views);$('mGained').textContent=num(gain);$('mLost').textContent=num(lost);$('mDuration').textContent=num(Math.round(dur));$('aViews').textContent=num(views);$('aWatch').textContent=num(watch);$('aNet').textContent=num(gain-lost);$('aPct').textContent='—';chart('overviewChart',analyticsRows.map(r=>r[0]),analyticsRows.map(r=>r[1]),'بازدید');chart('analyticsChart',analyticsRows.map(r=>r[0]),analyticsRows.map(r=>r[1]),'بازدید');
+}catch(e){setStatus('آمار پایه دریافت شد؛ Analytics: '+e.message,'err')}
+try{let co=await api(base+'&metrics=views&dimensions=country&sort=-views&maxResults=8');$('countries').innerHTML=co.rows?.map(r=>`<p>${esc(r[0])} <b>${num(r[1])}</b></p>`).join('')||'داده‌ای موجود نیست'}catch(e){$('countries').textContent='این گزارش در دسترس نیست.'}
+try{let so=await api(base+'&metrics=views&dimensions=insightTrafficSourceType&sort=-views&maxResults=8');$('sources').innerHTML=so.rows?.map(r=>`<p>${esc(r[0])} <b>${num(r[1])}</b></p>`).join('')||'داده‌ای موجود نیست'}catch(e){$('sources').textContent='این گزارش در دسترس نیست.'}}
+$('runAnalytics').onclick=runAnalytics;$('range').onchange=runAnalytics;
+async function loadComments(){if(!token||!channel)return;try{let x=await api('https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&allThreadsRelatedToChannelId='+channel.id+'&maxResults=50&order=time');comments=x.items||[];renderComments()}catch(e){$('commentsList').textContent='خطا در دریافت دیدگاه‌ها: '+e.message}}
+function renderComments(){let f=$('commentFilter').value;let a=comments.filter(c=>f==='all'||!c.snippet.topLevelComment.snippet.textDisplay);$('commentsList').innerHTML=a.map(c=>{let s=c.snippet.topLevelComment.snippet;return `<div class="card" style="margin:9px 0"><b>${esc(s.authorDisplayName)}</b><span class="muted"> · ${new Date(s.publishedAt).toLocaleString('fa-IR')}</span><p>${esc(s.textDisplay)}</p><a target="_blank" href="https://www.youtube.com/watch?v=${c.snippet.videoId}">رفتن به ویدئو</a></div>`}).join('')||'<div class="empty">دیدگاهی پیدا نشد.</div>'}
+$('loadComments').onclick=loadComments;$('commentFilter').onchange=renderComments;
+async function loadPlaylists(){if(!token)return;try{let p=await api('https://www.googleapis.com/youtube/v3/playlists?part=snippet,contentDetails&mine=true&maxResults=50');playlists=p.items||[];$('playlistList').innerHTML=playlists.map(x=>`<div class="card" style="margin:8px 0"><b>${esc(x.snippet.title)}</b><p class="muted">${num(x.contentDetails.itemCount)} ویدئو</p><a target="_blank" href="https://www.youtube.com/playlist?list=${x.id}">بازکردن فهرست</a></div>`).join('')||'فهرستی وجود ندارد.'}catch(e){$('playlistList').textContent=e.message}}
+$('loadPlaylists').onclick=loadPlaylists;
+async function searchYoutube(){let q=$('researchQuery').value.trim();if(!q)return;if(!token){$('researchResults').textContent='ابتدا متصل شوید.';return}try{let r=await api('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=10&q='+encodeURIComponent(q));$('researchResults').innerHTML=(r.items||[]).map(v=>`<div class="card" style="margin:8px 0"><b>${esc(v.snippet.title)}</b><p class="muted">${esc(v.snippet.channelTitle)}</p><a target="_blank" href="https://youtu.be/${v.id.videoId}">مشاهده ویدئو</a></div>`).join('')}catch(e){$('researchResults').textContent=e.message}}
+$('searchYoutube').onclick=searchYoutube;
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function csv(rows){let s=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob(['\ufeff'+s],{type:'text/csv;charset=utf-8'}),'youtube-videos.csv')}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('exportVideos').onclick=$('exportCsv').onclick=()=>csv([['Title','Published','Views','Likes','Comments','Privacy','URL'],...videos.map(v=>[v.title,v.date,v.views,v.likes,v.comments,v.privacy,'https://youtu.be/'+v.id])]);
+$('exportAll').onclick=()=>download(new Blob([JSON.stringify({channel,videos,analyticsRows,comments,playlists,ideas:JSON.parse(localStorage.ideas||'[]')},null,2)],{type:'application/json'}),'iranian-myths-report.json');
+$('calcRevenue').onclick=()=>{let rpm=Number($('rpm').value),v=Number($('revenueViews').value);$('revenueResult').textContent=rpm>=0&&v>=0?'$'+(rpm*v/1000).toFixed(2):'مقادیر معتبر وارد کنید'};
+function getIdeas(){return JSON.parse(localStorage.getItem('ideas')||'[]')}function showIdeas(){$('ideasList').innerHTML=getIdeas().map((x,i)=>`<p>• <b>${esc(x.title)}</b> — ${esc(x.body)} <button class="danger" onclick="delIdea(${i})">حذف</button></p>`).join('')}
+window.delIdea=i=>{let a=getIdeas();a.splice(i,1);localStorage.ideas=JSON.stringify(a);showIdeas()};
+$('saveIdea').onclick=()=>{let a=getIdeas();a.push({title:$('ideaTitle').value,body:$('ideaBody').value,date:new Date().toISOString()});localStorage.ideas=JSON.stringify(a);$('ideaTitle').value=$('ideaBody').value='';showIdeas()};
+$('exportIdeas').onclick=()=>download(new Blob([JSON.stringify(getIdeas(),null,2)],{type:'application/json'}),'content-ideas.json');
+$('saveNotes').onclick=()=>{localStorage.managerNotes=$('managerNotes').value;$('notesStatus').textContent='ذخیره شد.'};
+$('managerNotes').value=localStorage.managerNotes||'';
+$('clearLocal').onclick=()=>{if(confirm('یادداشت‌ها و ایده‌های محلی پاک شوند؟')){localStorage.removeItem('managerNotes');localStorage.removeItem('ideas');$('managerNotes').value='';showIdeas()}};
+const featureNames=[
+['نمایش مشترکین','فعال'],['بازدید کل کانال','فعال'],['تعداد ویدئوها','فعال'],['زمان تماشای دوره‌ای','فعال'],['بازدید روزانه','فعال'],['مشترک جذب‌شده','فعال'],['مشترک ازدست‌رفته','فعال'],['میانگین مدت تماشا','فعال'],['تحلیل کشور مخاطب','فعال'],['تحلیل منبع ترافیک','فعال'],['فهرست ویدئوهای اخیر','فعال'],['جست‌وجوی ویدئوها','فعال'],['مرتب‌سازی ویدئوها','فعال'],['فیلتر عنوان','فعال'],['آمار لایک و دیدگاه','فعال'],['وضعیت عمومی ویدئو','فعال'],['لینک مستقیم ویدئو','فعال'],['دریافت دیدگاه‌ها','فعال'],['فیلتر دیدگاه‌ها','فعال'],['بازکردن ویدئوی مرتبط','فعال'],['فهرست‌های پخش','فعال'],['جست‌وجوی یوتیوب','فعال'],['دفتر ایده محتوا','فعال'],['ذخیره محلی یادداشت','فعال'],['خروجی CSV','فعال'],['خروجی JSON','فعال'],['ماشین‌حساب درآمد فرضی','فعال'],['چک‌لیست انتشار','فعال'],['بازه ۷ روزه','فعال'],['بازه ۲۸ روزه','فعال'],['بازه ۹۰ روزه','فعال'],['بازه ۳۶۵ روزه','فعال'],['نمایش موبایل','فعال'],['نمایش دسکتاپ','فعال'],['اتصال OAuth گوگل','فعال'],['بروزرسانی دستی','فعال'],['مدیریت پاسخ دیدگاه','نیازمند توسعه امن'],['حذف/مدیریت دیدگاه','نیازمند مجوز نوشتن'],['آپلود و زمان‌بندی ویدئو','نیازمند بک‌اند امن'],['ویرایش متادیتای ویدئو','نیازمند مجوز نوشتن']];
+$('featureList').innerHTML=featureNames.map((x,i)=>`<div class="feature"><b>${String(i+1).padStart(2,'0')} · ${x[0]}</b><span class="pill ${x[1]==='فعال'?'':'off'}">${x[1]}</span></div>`).join('');
+$('checklist').innerHTML=['بررسی عنوان و املای نام','بررسی تصویر بندانگشتی','بررسی توضیحات و منابع','بررسی زیرنویس','بررسی مخاطب هدف','بررسی لینک‌ها و دعوت به اقدام'].map(x=>`<label style="display:block;padding:7px"><input type="checkbox"> ${x}</label>`).join('');
+showIdeas();window.addEventListener('load',initOAuth);
+</script>
+</body></html>
