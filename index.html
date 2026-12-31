@@ -117,7 +117,7 @@ textarea{width:100%;min-height:95px;resize:vertical}.full{width:100%}.notice{fon
 </div>
 
 <div id="page-settings" class="page hidden">
- <div class="card"><h2>اتصال و وضعیت سرویس</h2><p id="connectionState" class="status">وضعیت: قطع</p><p class="notice">Client ID فعلی در کد درج شده است. برای OAuth باید در Google Cloud دامنه Render در Authorized JavaScript origins ثبت شده باشد و YouTube Data API v3 و YouTube Analytics API فعال باشند. حساب مالک کانال در صورت حالت Testing باید به Test users افزوده شود.</p><div class="row"><button id="disconnect" class="danger">قطع اتصال محلی</button><button class="ghost" id="clearLocal">پاک‌کردن یادداشت‌ها و ایده‌های محلی</button></div></div>
+ <div class="card"><h2>اتصال و وضعیت سرویس</h2><p id="connectionState" class="status">وضعیت: قطع</p><p class="notice">Client ID فعلی در کد درج شده است. برای OAuth باید در Google Cloud دامنه Render در Authorized JavaScript origins ثبت شده باشد و YouTube Data API v3 و YouTube Analytics API فعال باشند. حساب مالک کانال در صورت حالت Testing باید به Test users افزوده شود. دامنه مجوزهای تکمیلی شامل مدیریت دیدگاه/محتوا، آپلود ویدئو و گزارش درآمد نیز درخواست می‌شود. پس از انتشار این نسخه، با دکمه اتصال مجدد و انتخاب حساب مالک کانال، صفحه رضایت گوگل را تأیید کن؛ صرف افزودن scope در کد به معنی اعطای مجوز نیست و گوگل ممکن است تأیید برنامه را لازم بداند.</p><div class="row"><button id="disconnect" class="danger">قطع اتصال محلی</button><button class="ghost" id="clearLocal">پاک‌کردن یادداشت‌ها و ایده‌های محلی</button></div></div>
  <section class="card"><h2>۴۰ قابلیت و وضعیت اجرا</h2><div class="featurelist" id="featureList"></div></section>
  <section class="card"><h2>محدودیت‌های فنی و امنیتی</h2><p class="notice">این بسته یک داشبورد وب استاتیک است. دسترسی OAuth در مرورگر انجام می‌شود؛ توکن در حافظه موقت صفحه نگه‌داری می‌شود و پس از بستن/بارگذاری مجدد از بین می‌رود. برای آپلود ویدئو، ویرایش متادیتا، پاسخ/حذف دیدگاه، زمان‌بندی واقعی و کارهای زمان‌بندی‌شده به مجوزهای نوشتن، کنترل خطا و در بعضی موارد بک‌اند امن نیاز است. این موارد در نسخه فعلی به‌عنوان عملیات واقعی فعال نشده‌اند.</p></section>
 </div>
@@ -125,7 +125,7 @@ textarea{width:100%;min-height:95px;resize:vertical}.full{width:100%}.notice{fon
 </div>
 <script>
 const CLIENT_ID='784570815206-ntp65ob8lr7eou74k4aignnbq5f1qpvf.apps.googleusercontent.com';
-const SCOPE='https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly';
+const SCOPE='https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/yt-analytics-monetary.readonly';
 let token='',tokenClient=null,channel=null,videos=[],comments=[],playlists=[],analyticsRows=[],charts={};
 const $=id=>document.getElementById(id), num=x=>x==null?'—':Number(x).toLocaleString('fa-IR');
 const dateISO=d=>d.toISOString().slice(0,10);
