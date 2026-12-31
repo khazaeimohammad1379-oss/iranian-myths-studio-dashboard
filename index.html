@@ -92,6 +92,7 @@ textarea{width:100%;min-height:95px;resize:vertical}.full{width:100%}.notice{fon
   </div>
   <div class="card"><h2>خروجی آماده تولید</h2><p class="notice">پس از ساخت، سناریو، تقسیم‌بندی صحنه‌ها، دستور تصویر و پیشنهاد عنوان در این قسمت نمایش داده می‌شود.</p><div id="productionStatus" class="status">هنوز بسته‌ای ساخته نشده است.</div><div class="row"><button id="downloadProduction" class="ghost" disabled>دانلود بسته تولید</button><button id="copyProduction" class="ghost" disabled>کپی متن کامل</button></div></div>
  </div>
+ <section class="card" id="activeStoryProject"><div class="sectiontitle"><h2>پروژه موقت فعال — ویدئوی اول</h2><span class="pill">ذخیره موقت تا پایان تولید</span></div><p class="notice">داستان و وضعیت مرحله‌ها فقط تا پایان این پروژه در همین مرورگر نگهداری می‌شود؛ وارد دفتر دائمی ایده‌ها نمی‌شود. پس از تکمیل، با پاک‌سازی پروژه، متن و وضعیت موقت حذف می‌شوند.</p><div id="storyProjectStatus" class="status">در حال آماده‌سازی پروژه…</div><div class="row"><button id="loadFirstStory">بارگذاری داستان و نقشه تولید</button><button id="clearFirstStory" class="danger">پایان پروژه و حذف اطلاعات موقت</button></div><div id="storyStageList" class="notice" style="margin-top:12px"></div></section>
  <section class="card"><h2>سناریو و صحنه‌بندی</h2><textarea id="productionOutput" class="field full" style="min-height:420px" placeholder="خروجی اینجا ساخته می‌شود…"></textarea></section>
  <section class="card"><h2>مرحله بعد برای ساخت MP4</h2><p class="notice">این بسته را می‌توان در ابزار تولید ویدئو وارد کرد. برای ساخت خودکار مستقیم از داخل داشبورد، باید یک ارائه‌دهنده مثل Runway یا سرویس دیگری انتخاب شود، دسترسی API معتبر فراهم شود و بک‌اند امن روی Render راه‌اندازی گردد. اتصال به یوتیوب برای انتشار نیز مجوز جداگانه می‌خواهد.</p><div class="row"><a href="https://runwayml.com/" target="_blank" rel="noopener">Runway</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Google Gemini</a><a href="https://higgsfield.ai/" target="_blank" rel="noopener">Higgsfield</a></div></section>
 </div>
@@ -222,6 +223,50 @@ const temporaryStoryTitle='چرا سیمرغ زال را از مرگ نجات د
 const savedIdeas=getIdeas();
 const cleanedIdeas=savedIdeas.filter(x=>x.title!==temporaryStoryTitle);
 if(cleanedIdeas.length!==savedIdeas.length){localStorage.setItem('ideas',JSON.stringify(cleanedIdeas));}
+
+// Temporary first-video project: kept only while production is active, never in the permanent idea archive.
+const FIRST_STORY_KEY='activeProductionProject_v1';
+const firstStory={
+ title:'چرا سیمرغ زال را از مرگ نجات داد؟',
+ format:'short',
+ script:'تصور کن نوزادی را فقط به خاطر رنگ موهایش به کوهستان بسپارند. زال با موهای سپید به دنیا آمد؛ پدرش سام او را رها کرد. اما صدای گریه کودک به گوش سیمرغ رسید. این پرنده افسانه‌ای، زال را به آشیانه‌اش برد و از او نگهداری کرد. سال‌ها بعد، وقتی زال باید به زندگی انسان‌ها بازمی‌گشت، سیمرغ پری جادویی به او داد تا در روزهای سخت کمکش کند. زال بعدها یکی از پهلوانان بزرگ شاهنامه شد. اما چرا سیمرغ تصمیم گرفت جان این کودک رهاشده را نجات دهد؟',
+ scenes:[
+ '۱) نوزاد تنها در کوهستان؛ نمای آغازین احساسی و سینمایی.',
+ '۲) تولد زال با موهای سپید؛ نمایش فضای اسطوره‌ای ایران باستان.',
+ '۳) سام کودک را در کوهستان رها می‌کند؛ بدون نمایش خشونت.',
+ '۴) سیمرغ از فراز کوهستان ظاهر می‌شود؛ نمای باشکوه و رازآلود.',
+ '۵) سیمرغ زال را به آشیانه می‌برد و از او نگهداری می‌کند.',
+ '۶) زال در کنار سیمرغ بزرگ می‌شود؛ گذر زمان در یک مونتاژ کوتاه.',
+ '۷) سیمرغ هنگام بازگشت زال، پری جادویی به او می‌دهد؛ پایان پرسشی.'
+ ],
+ stages:['پژوهش و راستی‌آزمایی روایت','نهایی‌سازی سناریو و گویندگی','تولید تصاویر/ویدئوهای صحنه‌ها','تولید صدا و موسیقی','زیرنویس و تدوین','بازبینی نهایی و آماده‌سازی انتشار','دریافت تأیید کاربر برای انتشار']
+};
+function getFirstStoryProject(){try{return JSON.parse(localStorage.getItem(FIRST_STORY_KEY)||'null')}catch(e){return null}}
+function saveFirstStoryProject(p){localStorage.setItem(FIRST_STORY_KEY,JSON.stringify(p))}
+function renderFirstStoryProject(){
+ const p=getFirstStoryProject();const status=$('storyProjectStatus'),list=$('storyStageList');
+ if(!p){status.textContent='پروژه موقت فعالی وجود ندارد. برای آغاز، «بارگذاری داستان و نقشه تولید» را بزن.';list.innerHTML='';return}
+ status.textContent='پروژه فعال: '+p.title+' — '+p.done.length+' از '+firstStory.stages.length+' مرحله علامت‌گذاری شده.';
+ list.innerHTML=firstStory.stages.map((s,i)=>'<label style="display:block;padding:7px;border-bottom:1px solid var(--line)"><input type="checkbox" data-story-stage="'+i+'" '+(p.done.includes(i)?'checked':'')+'> '+(i+1)+'. '+esc(s)+'</label>').join('')+'<p class="muted">این علامت‌ها فقط ثبت وضعیت دستی‌اند؛ اجرای خودکار تولید ویدئو و کنترل واقعی سهمیه‌ها هنوز به بک‌اند و اتصال سرویس‌های تولید نیاز دارد.</p>';
+ document.querySelectorAll('[data-story-stage]').forEach(box=>box.onchange=()=>{const q=getFirstStoryProject();if(!q)return;const n=Number(box.dataset.storyStage);q.done=box.checked?[...new Set([...q.done,n])]:q.done.filter(x=>x!==n);q.updatedAt=new Date().toISOString();saveFirstStoryProject(q);renderFirstStoryProject()});
+}
+function loadFirstStoryProject(){
+ const p={title:firstStory.title,script:firstStory.script,scenes:firstStory.scenes,done:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+ saveFirstStoryProject(p);
+ $('prodTopic').value=firstStory.title;$('prodFormat').value='short';$('prodTone').value='حماسی و سینمایی';$('prodLang').value='فارسی';
+ let out='IRANIAN MYTHS STUDIO — پروژه موقت ویدئوی اول\nعنوان: '+firstStory.title+'\nفرمت: YouTube Shorts\nمدت هدف: ۵۰ تا ۶۰ ثانیه\nجایگاه: روایت اسطوره‌ای برگرفته از شاهنامه؛ نه گزارش تاریخی مستند.\n\nمتن کامل گویندگی:\n'+firstStory.script+'\n\nتقسیم‌بندی صحنه‌ها:\n';
+ firstStory.scenes.forEach((s,i)=>{out+=s+'\nپرامپت تصویر: cinematic ancient Persian Shahnameh scene, Simurgh and Zal, '+(i===0?'newborn baby in a lonely mountain landscape':'epic Persian myth atmosphere, detailed historical-inspired costume and environment')+', cinematic lighting, realistic textures, 9:16 vertical composition, no text, no watermark.\nحرکت: حرکت دوربین آرام و طبیعی، سوژه ثابت و بدون اعوجاج.\n\n'});
+ out+='موسیقی: موسیقی حماسی بی‌کلام با الهام از فضای موسیقی ایرانی، دارای مجوز استفاده.\nزیرنویس: فارسی، هماهنگ با گویندگی، خوانا در قاب عمودی.\nعنوان: چرا سیمرغ زال را از مرگ نجات داد؟ 🦅\nهشتگ‌ها: #سیمرغ #زال #شاهنامه #فردوسی #اسطوره_ایرانی #PersianMythology #Simurgh #Shahnameh #Shorts\nپایان: پرسش از مخاطب که چرا سیمرغ زال را نجات داد؟\n\nیادداشت: پیش از انتشار جزئیات با متن شاهنامه تطبیق داده شود. این بسته سناریو و نقشه تولید است و هنوز فایل MP4 تولید نشده است.';
+ productionText=out;$('productionOutput').value=out;$('productionStatus').textContent='پروژه موقت اول بارگذاری شد. این بسته هنوز فایل MP4 نیست.';$('downloadProduction').disabled=false;$('copyProduction').disabled=false;
+ renderFirstStoryProject();
+}
+function clearFirstStoryProject(){
+ if(!confirm('پروژه موقت پایان یابد و متن داستان و وضعیت مرحله‌ها از این مرورگر پاک شود؟'))return;
+ localStorage.removeItem(FIRST_STORY_KEY);$('productionOutput').value='';$('prodTopic').value='';productionText='';$('productionStatus').textContent='پروژه موقت پاک شد؛ فایل MP4 تولید یا منتشر نشده است.';$('downloadProduction').disabled=true;$('copyProduction').disabled=true;renderFirstStoryProject();
+}
+$('loadFirstStory').onclick=loadFirstStoryProject;
+$('clearFirstStory').onclick=clearFirstStoryProject;
+if(!getFirstStoryProject())loadFirstStoryProject();else{const p=getFirstStoryProject();$('prodTopic').value=p.title;$('prodFormat').value='short';let out='عنوان: '+p.title+'\n\nمتن گویندگی:\n'+p.script+'\n\nصحنه‌ها:\n'+p.scenes.join('\n');productionText=out;$('productionOutput').value=out;$('productionStatus').textContent='پروژه موقت فعال از حافظه همین مرورگر بازیابی شد.';$('downloadProduction').disabled=false;$('copyProduction').disabled=false;renderFirstStoryProject();}
 showIdeas();window.addEventListener('load',initOAuth);
 </script>
 </body></html>
