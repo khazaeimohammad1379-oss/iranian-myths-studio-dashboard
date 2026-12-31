@@ -230,6 +230,8 @@ const firstStory={
  title:'چرا سیمرغ زال را از مرگ نجات داد؟',
  format:'short',
  script:'تصور کن نوزادی را فقط به خاطر رنگ موهایش به کوهستان بسپارند. زال با موهای سپید به دنیا آمد؛ پدرش سام او را رها کرد. اما صدای گریه کودک به گوش سیمرغ رسید. این پرنده افسانه‌ای، زال را به آشیانه‌اش برد و از او نگهداری کرد. سال‌ها بعد، وقتی زال باید به زندگی انسان‌ها بازمی‌گشت، سیمرغ پری جادویی به او داد تا در روزهای سخت کمکش کند. زال بعدها یکی از پهلوانان بزرگ شاهنامه شد. اما چرا سیمرغ تصمیم گرفت جان این کودک رهاشده را نجات دهد؟',
+ englishVoiceover:'Imagine being abandoned in the mountains simply because of the color of your hair. Zal was born with snow-white hair, and his father, Sam, left him alone in the wilderness. But the Simurgh, a legendary giant bird, heard the baby crying. She carried Zal to her nest and raised him with care. Years later, when Zal returned to the human world, the Simurgh gave him a magical feather to call for her help in times of need. Zal would grow into one of the great heroes of the Shahnameh. But why did the Simurgh choose to save this abandoned child?',
+ persianSrt:'1\\n00:00:00,000 --> 00:00:07,000\\nتصور کن نوزادی را فقط به خاطر رنگ موهایش در کوهستان رها کنند.\\n\\n2\\n00:00:07,000 --> 00:00:14,000\\nزال با موهای سپید به دنیا آمد و پدرش سام او را تنها گذاشت.\\n\\n3\\n00:00:14,000 --> 00:00:21,000\\nاما سیمرغ، پرنده‌ای افسانه‌ای، صدای گریه نوزاد را شنید.\\n\\n4\\n00:00:21,000 --> 00:00:29,000\\nاو زال را به آشیانه‌اش برد و با مهربانی بزرگ کرد.\\n\\n5\\n00:00:29,000 --> 00:00:37,000\\nسال‌ها بعد، وقتی زال به جهان انسان‌ها بازگشت،\\nسیمرغ پری جادویی به او داد تا هنگام نیاز کمکش کند.\\n\\n6\\n00:00:37,000 --> 00:00:46,000\\nزال بعدها یکی از پهلوانان بزرگ شاهنامه شد.\\n\\n7\\n00:00:46,000 --> 00:00:56,000\\nاما چرا سیمرغ تصمیم گرفت این کودک رهاشده را نجات دهد؟',
  scenes:[
  '۱) نوزاد تنها در کوهستان؛ نمای آغازین احساسی و سینمایی.',
  '۲) تولد زال با موهای سپید؛ نمایش فضای اسطوره‌ای ایران باستان.',
@@ -239,7 +241,7 @@ const firstStory={
  '۶) زال در کنار سیمرغ بزرگ می‌شود؛ گذر زمان در یک مونتاژ کوتاه.',
  '۷) سیمرغ هنگام بازگشت زال، پری جادویی به او می‌دهد؛ پایان پرسشی.'
  ],
- stages:['پژوهش و راستی‌آزمایی روایت','نهایی‌سازی سناریو و گویندگی','تولید تصاویر/ویدئوهای صحنه‌ها','تولید صدا و موسیقی','زیرنویس و تدوین','بازبینی نهایی و آماده‌سازی انتشار','دریافت تأیید کاربر برای انتشار']
+ stages:['پژوهش و راستی‌آزمایی روایت','نهایی‌سازی سناریو','آماده‌سازی متن گویندگی انگلیسی','آماده‌سازی زیرنویس فارسی زمان‌بندی‌شده','تولید تصاویر/ویدئوهای صحنه‌ها','تولید صدای واقعی انگلیسی و موسیقی','تدوین و هماهنگ‌سازی صدا و زیرنویس','بازبینی نهایی و آماده‌سازی انتشار','دریافت تأیید کاربر برای انتشار']
 };
 function getFirstStoryProject(){try{return JSON.parse(localStorage.getItem(FIRST_STORY_KEY)||'null')}catch(e){return null}}
 function saveFirstStoryProject(p){localStorage.setItem(FIRST_STORY_KEY,JSON.stringify(p))}
@@ -247,7 +249,7 @@ function renderFirstStoryProject(){
  const p=getFirstStoryProject();const status=$('storyProjectStatus'),list=$('storyStageList');
  if(!p){status.textContent='پروژه موقت فعالی وجود ندارد. برای آغاز، «بارگذاری داستان و نقشه تولید» را بزن.';list.innerHTML='';return}
  status.textContent='پروژه فعال: '+p.title+' — '+p.done.length+' از '+firstStory.stages.length+' مرحله علامت‌گذاری شده.';
- list.innerHTML=firstStory.stages.map((s,i)=>'<label style="display:block;padding:7px;border-bottom:1px solid var(--line)"><input type="checkbox" data-story-stage="'+i+'" '+(p.done.includes(i)?'checked':'')+'> '+(i+1)+'. '+esc(s)+'</label>').join('')+'<p class="muted">این علامت‌ها فقط ثبت وضعیت دستی‌اند؛ اجرای خودکار تولید ویدئو و کنترل واقعی سهمیه‌ها هنوز به بک‌اند و اتصال سرویس‌های تولید نیاز دارد.</p>';
+ list.innerHTML='<div class="notice"><b>متن گویندگی انگلیسی آماده است</b><p>'+esc(firstStory.englishVoiceover)+'</p><b>زیرنویس فارسی زمان‌بندی‌شده (SRT)</b><p>فایل زیرنویس در بسته تولید قرار دارد و پس از ساخت MP4 باید با صدا تطبیق نهایی شود.</p></div>'+firstStory.stages.map((s,i)=>'<label style="display:block;padding:7px;border-bottom:1px solid var(--line)"><input type="checkbox" data-story-stage="'+i+'" '+(p.done.includes(i)?'checked':'')+'> '+(i+1)+'. '+esc(s)+'</label>').join('')+'<p class="muted">این علامت‌ها فقط ثبت وضعیت دستی‌اند؛ اجرای خودکار تولید ویدئو و کنترل واقعی سهمیه‌ها هنوز به بک‌اند و اتصال سرویس‌های تولید نیاز دارد.</p>';
  document.querySelectorAll('[data-story-stage]').forEach(box=>box.onchange=()=>{const q=getFirstStoryProject();if(!q)return;const n=Number(box.dataset.storyStage);q.done=box.checked?[...new Set([...q.done,n])]:q.done.filter(x=>x!==n);q.updatedAt=new Date().toISOString();saveFirstStoryProject(q);renderFirstStoryProject()});
 }
 function loadFirstStoryProject(){
