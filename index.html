@@ -31,7 +31,7 @@ textarea{width:100%;min-height:95px;resize:vertical}.full{width:100%}.notice{fon
 <aside>
  <div class="brand"><b>IRANIAN MYTHS STUDIO</b><small>مرکز مدیریت و تحلیل کانال یوتیوب</small></div>
  <nav id="nav">
-  <button class="active" data-page="overview">نمای کلی</button><button data-page="analytics">تحلیل و نمودار</button><button data-page="videos">مدیریت ویدئوها</button><button data-page="comments">دیدگاه‌ها</button><button data-page="playlists">فهرست‌های پخش</button><button data-page="research">تحقیق محتوا</button><button data-page="tools">ابزارها و خروجی</button><button data-page="settings">تنظیمات و راهنما</button>
+  <button class="active" data-page="overview">نمای کلی</button><button data-page="analytics">تحلیل و نمودار</button><button data-page="videos">مدیریت ویدئوها</button><button data-page="comments">دیدگاه‌ها</button><button data-page="playlists">فهرست‌های پخش</button><button data-page="research">تحقیق محتوا</button><button data-page="creator">کارخانه تولید ویدئو</button><button data-page="tools">ابزارها و خروجی</button><button data-page="settings">تنظیمات و راهنما</button>
  </nav>
 </aside>
 <main>
@@ -80,6 +80,22 @@ textarea{width:100%;min-height:95px;resize:vertical}.full{width:100%}.notice{fon
  </div>
 </div>
 
+<div id="page-creator" class="page hidden">
+ <div class="banner"><strong>کارخانه تولید محتوا:</strong> این نسخه بسته کامل پیش‌تولید (سناریو، صحنه‌ها و پرامپت‌ها) می‌سازد. رندر خودکار فایل MP4 هنوز فعال نیست؛ برای آن باید سرویس و کلید API تولید ویدئو به بک‌اند امن اضافه شود. کلید API را داخل این صفحه وارد نکنید.</div>
+ <div class="panelgrid">
+  <div class="card"><h2>مشخصات ویدئو</h2>
+   <label class="notice">موضوع ویدئو</label><textarea id="prodTopic" class="field full" placeholder="مثلاً رازهای سیمرغ در اسطوره‌های ایران باستان"></textarea>
+   <label class="notice">نوع محتوا</label><select id="prodFormat" class="field full"><option value="long">ویدئوی داستانی یوتیوب (۶ تا ۸ دقیقه)</option><option value="short">YouTube Shorts (۴۵ تا ۶۰ ثانیه)</option><option value="doc">مستند روایی (۱۰ تا ۱۲ دقیقه)</option></select>
+   <label class="notice">حال‌وهوا</label><select id="prodTone" class="field full"><option>حماسی و سینمایی</option><option>مرموز و رازآلود</option><option>مستند و تاریخی</option><option>هیجان‌انگیز و پرتعلیق</option></select>
+   <label class="notice">زبان گویندگی</label><select id="prodLang" class="field full"><option>فارسی</option><option>انگلیسی</option></select>
+   <button id="buildProduction" class="full">ساخت بسته تولید ویدئو</button>
+  </div>
+  <div class="card"><h2>خروجی آماده تولید</h2><p class="notice">پس از ساخت، سناریو، تقسیم‌بندی صحنه‌ها، دستور تصویر و پیشنهاد عنوان در این قسمت نمایش داده می‌شود.</p><div id="productionStatus" class="status">هنوز بسته‌ای ساخته نشده است.</div><div class="row"><button id="downloadProduction" class="ghost" disabled>دانلود بسته تولید</button><button id="copyProduction" class="ghost" disabled>کپی متن کامل</button></div></div>
+ </div>
+ <section class="card"><h2>سناریو و صحنه‌بندی</h2><textarea id="productionOutput" class="field full" style="min-height:420px" placeholder="خروجی اینجا ساخته می‌شود…"></textarea></section>
+ <section class="card"><h2>مرحله بعد برای ساخت MP4</h2><p class="notice">این بسته را می‌توان در ابزار تولید ویدئو وارد کرد. برای ساخت خودکار مستقیم از داخل داشبورد، باید یک ارائه‌دهنده مثل Runway یا سرویس دیگری انتخاب شود، دسترسی API معتبر فراهم شود و بک‌اند امن روی Render راه‌اندازی گردد. اتصال به یوتیوب برای انتشار نیز مجوز جداگانه می‌خواهد.</p><div class="row"><a href="https://runwayml.com/" target="_blank" rel="noopener">Runway</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Google Gemini</a><a href="https://higgsfield.ai/" target="_blank" rel="noopener">Higgsfield</a></div></section>
+</div>
+
 <div id="page-tools" class="page hidden">
  <div class="panelgrid">
   <div class="card"><h2>خروجی و پشتیبان</h2><p class="notice">داده‌های بارگیری‌شده و یادداشت‌های محلی را می‌توانید به CSV/JSON دریافت کنید.</p><div class="row"><button id="exportAll">دانلود گزارش JSON</button><button class="ghost" id="exportCsv">دانلود CSV ویدئوها</button></div></div>
@@ -108,7 +124,7 @@ function initOAuth(){if(!window.google?.accounts?.oauth2){setTimeout(initOAuth,4
 $('connectBtn').onclick=()=>{if(!tokenClient){setStatus('سرویس ورود گوگل هنوز بارگذاری نشده است؛ صفحه را تازه‌سازی کنید.','err');return}tokenClient.requestAccessToken({prompt:'consent'})};
 $('refreshBtn').onclick=()=>token?refreshAll():setStatus('ابتدا اتصال را برقرار کنید.','err');
 $('disconnect').onclick=()=>{token='';channel=null;videos=[];setStatus('اتصال قطع شد.');location.reload()};
-function nav(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=({overview:'نمای کلی کانال',analytics:'تحلیل و نمودار',videos:'مدیریت ویدئوها',comments:'دیدگاه‌ها',playlists:'فهرست‌های پخش',research:'تحقیق محتوا',tools:'ابزارها و خروجی',settings:'تنظیمات و راهنما'})[page]}
+function nav(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=({overview:'نمای کلی کانال',analytics:'تحلیل و نمودار',videos:'مدیریت ویدئوها',comments:'دیدگاه‌ها',playlists:'فهرست‌های پخش',research:'تحقیق محتوا',creator:'کارخانه تولید ویدئو',tools:'ابزارها و خروجی',settings:'تنظیمات و راهنما'})[page]}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>nav(b.dataset.goto));
 function chart(id,labels,data,label){if(!window.Chart)return;charts[id]?.destroy();charts[id]=new Chart($(id),{type:'line',data:{labels,datasets:[{label,data,borderColor:'#e6bd68',backgroundColor:'rgba(230,189,104,.13)',fill:true,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#dce6f5'}}},scales:{x:{ticks:{color:'#9aabc4'}},y:{ticks:{color:'#9aabc4'}}}}})}
 async function refreshAll(){try{let c=await api('https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&mine=true');if(!c.items?.length)throw Error('کانالی برای حساب متصل‌شده پیدا نشد.');channel=c.items[0];let s=channel.statistics;$('channelLabel').textContent=channel.snippet.title+' | داده‌های حساب متصل';$('mSubs').textContent=s.hiddenSubscriberCount?'مخفی':num(s.subscriberCount);$('mViews').textContent=num(s.viewCount);$('mVideos').textContent=num(s.videoCount);await loadVideos();await runAnalytics();await loadComments();await loadPlaylists();setStatus('داده‌های کانال، آمار، دیدگاه‌ها و فهرست‌های پخش بارگیری شد.','ok')}catch(e){$('connectBtn').style.display='';$('connectBtn').textContent='اتصال مجدد گوگل / یوتیوب';setStatus('خطا در دریافت اطلاعات یوتیوب: '+e.message,'err')}}
@@ -133,6 +149,33 @@ function csv(rows){let s=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
 $('exportVideos').onclick=$('exportCsv').onclick=()=>csv([['Title','Published','Views','Likes','Comments','Privacy','URL'],...videos.map(v=>[v.title,v.date,v.views,v.likes,v.comments,v.privacy,'https://youtu.be/'+v.id])]);
 $('exportAll').onclick=()=>download(new Blob([JSON.stringify({channel,videos,analyticsRows,comments,playlists,ideas:JSON.parse(localStorage.ideas||'[]')},null,2)],{type:'application/json'}),'iranian-myths-report.json');
+let productionText='';
+function buildProduction(){
+ const topic=$('prodTopic').value.trim();
+ if(!topic){$('productionStatus').textContent='ابتدا موضوع ویدئو را بنویسید.';return}
+ const format=$('prodFormat').value,tone=$('prodTone').value,lang=$('prodLang').value;
+ const duration=format==='short'?'۴۵ تا ۶۰ ثانیه':format==='doc'?'۱۰ تا ۱۲ دقیقه':'۶ تا ۸ دقیقه';
+ const title=topic+' | روایت اسطوره‌ای از ایران باستان';
+ const hooks=format==='short'?['تصور کن تمام چیزی که درباره این افسانه شنیده‌ای، فقط بخشی از حقیقت باشد…']:['یک پرسش رازآلود درباره موضوع مطرح کن.','قول کشف یک راز یا روایت کمتر شنیده‌شده را بده.','بدون مقدمه طولانی، مخاطب را وارد قلب داستان کن.'];
+ const scenes=format==='short'?6:10;
+ let out='IRANIAN MYTHS STUDIO — بسته پیش‌تولید\nموضوع: '+topic+'\nفرمت: '+(format==='short'?'Shorts':format==='doc'?'مستند روایی':'ویدئوی بلند')+'\nمدت هدف: '+duration+'\nلحن: '+tone+'\nزبان: '+lang+'\n\nعنوان پیشنهادی:\n'+title+'\n\nقلاب آغازین:\n'+hooks.join('\n')+'\n\nسناریوی گویندگی:\n';
+ out+='[آغاز — ۰ تا ۱۵٪ زمان]\n'+topic+' را با یک تصویر قدرتمند و یک پرسش کنجکاوی‌برانگیز معرفی کن. از ادعاهای قطعیِ بدون منبع خودداری کن.\n\n';
+ out+='[زمینه — ۱۵ تا ۳۵٪ زمان]\nجایگاه این روایت را در اسطوره‌ها و فرهنگ ایران توضیح بده. تفاوت روایت‌های شناخته‌شده را در صورت وجود روشن کن.\n\n';
+ out+='[روایت اصلی — ۳۵ تا ۷۵٪ زمان]\nداستان را با جزئیات تصویری، تعلیق و پیوند منطقی روایت کن. نام‌ها و رخدادها را پیش از ضبط با منابع معتبر تطبیق بده.\n\n';
+ out+='[اوج و جمع‌بندی — ۷۵ تا ۹۰٪ زمان]\nمهم‌ترین راز، پیام یا برداشت داستان را بیان کن؛ واقعیت تاریخی را از روایت اسطوره‌ای جدا نگه دار.\n\n';
+ out+='[پایان و دعوت — ۹۰ تا ۱۰۰٪ زمان]\nاز مخاطب بخواه دیدگاهش را بنویسد و برای روایت بعدی کانال را دنبال کند.\n\n';
+ out+='فهرست صحنه‌ها و پرامپت تصویری:\n';
+ for(let i=1;i<=scenes;i++){out+='صحنه '+i+': '+(i===1?'نمای افتتاحیه سینمایی و رازآلود از '+topic:i===scenes?'نمای پایانی باشکوه، محو تدریجی و جای خالی برای نشان کانال':'بازنمایی سینمایی و وفادار به فضای اسطوره‌ای ایران باستان، مرتبط با '+topic)+'\nپرامپت: cinematic ancient Persian myth, '+topic+', '+(tone==='مستند و تاریخی'?'historically grounded, museum-quality details':'epic atmospheric lighting, intricate ancient Persian visual motifs')+', dramatic composition, realistic textures, 16:9, no text, no watermark.\nحرکت دوربین: slow cinematic push-in یا pan آرام؛ حرکت طبیعی و بدون تغییر شکل سوژه.\n\n'}
+ out+='پرامپت موسیقی:\nموسیقی متن بی‌کلام سینمایی با الهام از سازها و فضای موسیقی ایرانی، متناسب با '+tone+'؛ بدون تقلید از اثر دارای حق نشر.\n\n';
+ out+='پرامپت تصویر بندانگشتی:\nA compelling cinematic YouTube thumbnail about '+topic+', ancient Persian myth atmosphere, one clear focal subject, high contrast, dramatic lighting, leave clean space for Persian title, 16:9, no generated lettering.\n\n';
+ out+='عنوان جایگزین: حقیقت پنهان '+topic+' که کمتر شنیده‌ای\nتوضیحات: در این ویدئو به سراغ '+topic+' می‌رویم و روایت اسطوره‌ای، زمینه فرهنگی و برداشت‌های مهم آن را مرور می‌کنیم.\nهشتگ‌ها: #اسطوره_ایران #ایران_باستان #IranianMyths #PersianMythology\n\n';
+ out+='یادآوری راستی‌آزمایی: پیش از انتشار، نام‌ها، نقل‌قول‌ها، تاریخ‌گذاری‌ها و منابع را بررسی کن. این بسته پیش‌نویس خلاقانه است و جایگزین پژوهش تاریخی نیست.\n';
+ out+='وضعیت فنی: این خروجی سناریو و پرامپت تولید است، نه فایل MP4. رندر خودکار به اتصال امن API تولید ویدئو نیاز دارد.';
+ productionText=out;$('productionOutput').value=out;$('productionStatus').textContent='بسته پیش‌تولید ساخته شد؛ برای دریافت فایل از دکمه دانلود استفاده کن.';$('downloadProduction').disabled=false;$('copyProduction').disabled=false;
+}
+$('buildProduction').onclick=buildProduction;
+$('downloadProduction').onclick=()=>download(new Blob([productionText],{type:'text/plain;charset=utf-8'}),'iranian-myths-production-pack.txt');
+$('copyProduction').onclick=async()=>{try{await navigator.clipboard.writeText(productionText);$('productionStatus').textContent='متن کامل کپی شد.'}catch(e){$('productionStatus').textContent='کپی خودکار ممکن نیست؛ متن را انتخاب و کپی کن.'}};
 $('calcRevenue').onclick=()=>{let rpm=Number($('rpm').value),v=Number($('revenueViews').value);$('revenueResult').textContent=rpm>=0&&v>=0?'$'+(rpm*v/1000).toFixed(2):'مقادیر معتبر وارد کنید'};
 function getIdeas(){return JSON.parse(localStorage.getItem('ideas')||'[]')}function showIdeas(){$('ideasList').innerHTML=getIdeas().map((x,i)=>`<p>• <b>${esc(x.title)}</b> — ${esc(x.body)} <button class="danger" onclick="delIdea(${i})">حذف</button></p>`).join('')}
 window.delIdea=i=>{let a=getIdeas();a.splice(i,1);localStorage.ideas=JSON.stringify(a);showIdeas()};
